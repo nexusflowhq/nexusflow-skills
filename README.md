@@ -4,12 +4,14 @@
 
 本仓库默认使用**简体中文**，包括使用文档、贡献说明和技能说明。技术标识、标准字段、命令和文件名保留原文。
 
-**当前状态：已收录 2 个迁移技能，已完成结构检查和离线合成测试；尚未发布正式安装包，平台端迁移与求解兼容性未验证。**
+技能覆盖编写与校验、压力分析及模型迁移。迁移技能的离线合成测试不涵盖平台求解结果。
 
 ## 技能目录
 
 | 技能 | 用途 | 工具范围 |
 | --- | --- | --- |
+| [技能创建器](skills/nexusflow-skill-creator/SKILL.md) | 从任务生成、校验或改版 Agent Skills 技能 | 内置助手、工作台 MCP 或离线编写，正式发布须本人确认 |
+| [最低压力分析](skills/nexusflow-pressure-analysis/SKILL.md) | 分析单测点压力序列 | Python 或 Node.js，也可手工核对 |
 | [SPS → NexusFlow](skills/sps-to-nexusflow/SKILL.md) | SPS 气体管网迁移、单位与组分转换、曲线和拓扑核查 | 离线辅助工具，不是完整 SPS 解释器 |
 | [SynergiGas → NexusFlow](skills/synergigas-to-nexusflow/SKILL.md) | MDB 模型迁移、边界及拓扑审计、稳态与瞬态校验 | 离线结构检查，不是通用 MDB 转换器 |
 

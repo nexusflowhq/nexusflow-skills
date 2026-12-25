@@ -4,27 +4,30 @@
 
 本仓库默认使用**简体中文**，包括使用文档、贡献说明和技能说明。技术标识、标准字段、命令和文件名保留原文。
 
-技能覆盖编写与校验、压力分析及模型迁移。迁移技能的离线合成测试不涵盖平台求解结果。
+技能覆盖编写与校验、气体管网建模与诊断、运行分析、输气能力评估、压力分析及模型迁移。迁移技能的离线合成测试不涵盖平台求解结果。
 
 ## 技能目录
 
 | 技能 | 用途 | 工具范围 |
 | --- | --- | --- |
 | [技能创建器](skills/nexusflow-skill-creator/SKILL.md) | 从任务生成、校验或改版 Agent Skills 技能 | 内置助手、工作台 MCP 或离线编写，正式发布须本人确认 |
+| [气体管网建模与诊断](skills/nexusflow-gas-model-doctor/SKILL.md) | biptGps 建模预检、目标与边界匹配、任务排障、确认后修复和复核 | 当前工作台或用户提供的 JSON，脚本可选 Python 3.10+ |
+| [管网运行分析](skills/nexusflow-gas-operation-analysis/SKILL.md) | 只读复核稳态、瞬态任务的供取、压力、压降、设备工况及恢复过程 | biptGps 结果或完整查询 JSON，Python 3.10+ |
+| [输气能力评估与方案比选](skills/nexusflow-gas-capacity-study/SKILL.md) | 在副本上比较稳态增供、压缩站停机隔离与旁通、瞬态阶跃增供，逐组恢复基准 | biptGps 草稿、校验与求解工具，Python 3.10+ |
 | [最低压力分析](skills/nexusflow-pressure-analysis/SKILL.md) | 分析单测点压力序列 | Python 或 Node.js，也可手工核对 |
 | [SPS → NexusFlow](skills/sps-to-nexusflow/SKILL.md) | SPS 气体管网迁移、单位与组分转换、曲线和拓扑核查 | 离线辅助工具，不是完整 SPS 解释器 |
 | [SynergiGas → NexusFlow](skills/synergigas-to-nexusflow/SKILL.md) | MDB 模型迁移、边界及拓扑审计、稳态与瞬态校验 | 离线结构检查，不是通用 MDB 转换器 |
 
-技能不附带实际工程案例或平台凭据。文档与测试中的数据为明确标注的合成示例，详见 [入库检查记录](docs/reviews/2026-09-24-migration-skills.md)。每个技能以 `SKILL.md` 为入口。
+技能不附带实际工程案例或平台凭据。自动化测试使用合成数据。验证范围见[迁移技能入库检查](docs/reviews/2026-09-24-migration-skills.md)、[气体管网公开模型验证](docs/reviews/2026-12-25-gas-model-doctor.md)、[运行分析与能力比选实测](docs/reviews/2026-12-25-gas-studies.md)和[压缩站停机与瞬态增供实测](docs/reviews/2026-12-25-gas-scenarios.md)。每个技能以 `SKILL.md` 为入口。
 
 ## 目录结构
 
 ```text
 nexusflow-skills/
-├── skills/                 # 可独立安装的迁移技能
+├── skills/                 # 可独立安装的技能
 ├── docs/                   # 安装、编写、兼容性和发布说明
 ├── scripts/                # 校验与打包工具
-├── tests/                  # 工具测试；后续加入技能场景测试
+├── tests/                  # 工具及技能场景测试
 ├── .github/                # 自动检查、发布流程、问题和贡献模板
 ├── VERSION                 # 整个技能集合的统一版本
 ├── CHANGELOG.md
